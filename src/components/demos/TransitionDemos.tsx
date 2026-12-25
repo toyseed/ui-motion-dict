@@ -44,11 +44,11 @@ function SharedElementDemo({
 
   return (
     <LayoutGroup id={scopeId}>
-      <div className="w-full max-w-sm px-2 sm:px-4 flex flex-col items-center gap-3">
-        <p className="text-xs text-slate-400">카드를 클릭해 상세 전환을 비교하세요</p>
-        <div className="relative w-full h-44 rounded-xl bg-white/[0.03] border border-white/10 p-3 flex items-center justify-center">
+      <div className="w-full max-w-sm px-1 sm:px-4 flex flex-col items-center gap-2 sm:gap-3">
+        <p className="text-[11px] sm:text-xs text-slate-400">카드를 클릭해 상세 전환을 비교하세요</p>
+        <div className="relative w-full h-32 sm:h-44 rounded-xl bg-white/[0.03] border border-white/10 p-2.5 sm:p-3 flex items-center justify-center">
           {selected === null ? (
-            <div className="grid grid-cols-2 gap-3 w-full">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-3 w-full">
               {cards.map((c) => (
                 <motion.button
                   key={c.id}
@@ -56,7 +56,7 @@ function SharedElementDemo({
                   layoutId={isAfter ? `shared-card-${scopeId}-${c.id}` : undefined}
                   transition={{ duration, ease: [0.16, 1, 0.3, 1] }}
                   onClick={() => setSelected(c.id)}
-                  className={`h-28 rounded-xl bg-gradient-to-br ${c.gradient} p-3 text-left flex flex-col justify-between cursor-pointer`}
+                  className={`h-24 sm:h-28 rounded-xl bg-gradient-to-br ${c.gradient} p-2.5 sm:p-3 text-left flex flex-col justify-between cursor-pointer`}
                 >
                   <span className="text-[10px] font-mono bg-black/25 px-1.5 py-0.5 rounded w-fit text-white">
                     {c.tag}
@@ -115,8 +115,8 @@ function MaskRevealDemo({
   const lines = ['DESIGN MOTION', 'LIKE ARCHITECTURE'];
 
   return (
-    <div className="flex flex-col items-center justify-center gap-3 px-4">
-      <div className="flex flex-col items-center gap-1">
+    <div className="flex flex-col items-center justify-center gap-2 sm:gap-3 px-2 sm:px-4">
+      <div className="flex flex-col items-center gap-0.5 sm:gap-1">
         {lines.map((line, i) => (
           <div key={line} className={isAfter ? 'overflow-hidden py-0.5' : 'py-0.5'}>
             <motion.div
@@ -168,7 +168,7 @@ function DirectionalDemo({
   };
 
   return (
-    <div className="w-full max-w-sm px-2 sm:px-4 flex flex-col items-center gap-3">
+    <div className="w-full max-w-sm px-1 sm:px-4 flex flex-col items-center gap-2 sm:gap-3">
       <div className="flex gap-1.5 bg-white/5 p-1 rounded-lg border border-white/10">
         {tabs.map((t, i) => (
           <button
@@ -183,7 +183,7 @@ function DirectionalDemo({
           </button>
         ))}
       </div>
-      <div className="w-full h-24 rounded-xl bg-white/[0.04] border border-white/10 overflow-hidden relative flex items-center justify-center">
+      <div className="w-full h-18 sm:h-24 rounded-xl bg-white/[0.04] border border-white/10 overflow-hidden relative flex items-center justify-center">
         <AnimatePresence mode="wait" custom={dir}>
           <motion.div
             key={`${step}-${isAfter}`}
@@ -235,8 +235,8 @@ function CrossZoomDemo({
   const blurPx = params.blur ?? 4;
 
   return (
-    <div className="w-full max-w-sm px-2 sm:px-4 flex flex-col items-center gap-3">
-      <div className="w-full h-36 rounded-xl bg-white/[0.04] border border-white/10 overflow-hidden relative flex items-center justify-center p-4">
+    <div className="w-full max-w-sm px-1 sm:px-4 flex flex-col items-center gap-2 sm:gap-3">
+      <div className="w-full h-28 sm:h-36 rounded-xl bg-white/[0.04] border border-white/10 overflow-hidden relative flex items-center justify-center p-3 sm:p-4">
         <AnimatePresence mode="wait">
           {depth === 0 ? (
             <motion.div
@@ -297,8 +297,8 @@ function ContainerTransformDemo({
   const stiffness = params.stiffness ?? 340;
 
   return (
-    <div className="w-full max-w-sm h-44 px-4 relative flex items-end justify-end p-4 rounded-xl bg-white/[0.03] border border-white/10">
-      <div className="absolute top-3 left-4 text-[11px] text-slate-400">
+    <div className="w-full max-w-sm h-32 sm:h-44 relative flex items-end justify-end p-3 sm:p-4 rounded-xl bg-white/[0.03] border border-white/10">
+      <div className="absolute top-2.5 sm:top-3 left-3 sm:left-4 text-[11px] text-slate-400">
         우측 하단 트리거를 클릭하세요
       </div>
       {isAfter ? (
@@ -307,7 +307,7 @@ function ContainerTransformDemo({
           transition={{ type: 'spring', stiffness, damping: 28 }}
           style={{ borderRadius: open ? 16 : 999 }}
           className={`bg-violet-600 text-white shadow-xl overflow-hidden ${
-            open ? 'w-full h-32 p-3.5' : 'w-12 h-12 flex items-center justify-center'
+            open ? 'w-full h-24 sm:h-32 p-3 sm:p-3.5' : 'w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center'
           }`}
         >
           {open ? (
@@ -399,8 +399,8 @@ function SharedIndicatorDemo({
 
   return (
     <LayoutGroup id={scopeId}>
-      <div className="w-full max-w-md px-2 sm:px-4 flex flex-col items-center gap-4">
-        <p className="text-xs text-slate-400">탭을 눌러 활성 필(Pill)의 이동 연속성을 비교하세요</p>
+      <div className="w-full max-w-md px-1 sm:px-4 flex flex-col items-center gap-2.5 sm:gap-4">
+        <p className="text-[11px] sm:text-xs text-slate-400">탭을 눌러 활성 필(Pill)의 이동 연속성을 비교하세요</p>
         <div
           role="tablist"
           aria-label="슬라이딩 인디케이터 데모"

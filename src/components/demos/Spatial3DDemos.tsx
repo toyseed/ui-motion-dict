@@ -691,7 +691,7 @@ export function Spatial3DDemo({ patternId, mode, params }: DemoProps) {
       <div
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
-        className="relative w-full h-60 sm:h-64 rounded-xl overflow-hidden border border-white/10 bg-[#070a12]"
+        className="relative w-full h-48 sm:h-64 rounded-xl overflow-hidden border border-white/10 bg-[#070a12]"
       >
         <div ref={mountRef} className="w-full h-full" />
 

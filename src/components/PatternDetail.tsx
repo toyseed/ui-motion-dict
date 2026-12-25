@@ -126,23 +126,25 @@ export function PatternDetail({
     holdingBefore ? 'before' : stageView === 'before' ? 'before' : 'after';
 
   return (
-    <article className="space-y-6 pb-12">
+    <article className="space-y-4 sm:space-y-6 pb-10 sm:pb-12">
       {/* Top Action Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
         <button
           type="button"
           onClick={onBack}
-          className="px-3 py-1.5 rounded-lg border text-xs sm:text-sm font-medium flex items-center gap-1.5 cursor-pointer"
+          className="px-2.5 sm:px-3 py-1.5 rounded-lg border text-xs sm:text-sm font-medium flex items-center gap-1 sm:gap-1.5 cursor-pointer"
           style={{
             backgroundColor: 'var(--bg-surface)',
             borderColor: 'var(--border-subtle)',
             color: 'var(--text-secondary)',
           }}
         >
-          <ArrowLeft className="w-4 h-4" /> 목록으로 돌아가기
+          <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+          <span className="sm:hidden">목록</span>
+          <span className="hidden sm:inline">목록으로 돌아가기</span>
         </button>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={() =>
@@ -151,7 +153,7 @@ export function PatternDetail({
                 setTimeout(() => setSpecCopied(false), 1800);
               })
             }
-            className="px-3 py-1.5 rounded-lg border text-xs sm:text-sm font-medium flex items-center gap-1.5 cursor-pointer"
+            className="px-2.5 sm:px-3 py-1.5 rounded-lg border text-xs sm:text-sm font-medium flex items-center gap-1 sm:gap-1.5 cursor-pointer"
             style={{
               backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--border-subtle)',
@@ -161,11 +163,13 @@ export function PatternDetail({
           >
             {specCopied ? (
               <>
-                <Check className="w-3.5 h-3.5 text-emerald-400" /> 스펙 복사됨
+                <Check className="w-3.5 h-3.5 text-emerald-400" /> 복사됨
               </>
             ) : (
               <>
-                <Sparkles className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} /> 개발자·AI 스펙 복사
+                <Sparkles className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} />
+                <span className="sm:hidden">스펙 복사</span>
+                <span className="hidden sm:inline">개발자·AI 스펙 복사</span>
               </>
             )}
           </button>
@@ -173,27 +177,28 @@ export function PatternDetail({
           <button
             type="button"
             onClick={() => onToggleLearned(pattern.id)}
-            className="px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-medium flex items-center gap-1.5 cursor-pointer"
+            className="px-2.5 sm:px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-medium flex items-center gap-1 sm:gap-1.5 cursor-pointer"
             style={{
               backgroundColor: learned ? 'rgba(52, 211, 153, 0.14)' : 'var(--bg-surface)',
               borderColor: learned ? 'rgba(52, 211, 153, 0.5)' : 'var(--border-subtle)',
               color: learned ? '#34d399' : 'var(--text-secondary)',
             }}
           >
-            {learned ? <CheckCircle2 className="w-4 h-4" /> : <Circle className="w-4 h-4" />}
-            {learned ? '학습 완료됨' : '학습 완료 체크'}
+            {learned ? <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <Circle className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
+            <span className="sm:hidden">{learned ? '완료' : '체크'}</span>
+            <span className="hidden sm:inline">{learned ? '학습 완료됨' : '학습 완료 체크'}</span>
           </button>
         </div>
       </div>
 
       {/* Header Card */}
       <header
-        className="rounded-2xl border p-6 sm:p-7 space-y-4"
+        className="rounded-2xl border p-4 sm:p-7 space-y-2.5 sm:space-y-4"
         style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
       >
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           <span
-            className="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold"
+            className="px-2 sm:px-2.5 py-0.5 rounded-md text-[11px] sm:text-xs font-mono font-bold"
             style={{
               backgroundColor: `color-mix(in srgb, ${cat.accentColor} 16%, transparent)`,
               color: cat.accentColor,
@@ -202,48 +207,49 @@ export function PatternDetail({
             {pattern.code}
           </span>
           <span className="text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>
-            {cat.nameKo} · {cat.nameEn}
+            {cat.nameKo}
+            <span className="hidden sm:inline"> · {cat.nameEn}</span>
           </span>
           <span className="text-xs" style={{ color: 'var(--text-muted)' }}>
-            / 난이도: {pattern.difficulty}
+            / {pattern.difficulty}
           </span>
         </div>
 
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight" style={{ color: 'var(--text-primary)' }}>
+          <h1 className="text-xl sm:text-3xl font-bold tracking-tight" style={{ color: 'var(--text-primary)' }}>
             {pattern.nameEn}
           </h1>
-          <div className="flex flex-wrap items-center gap-2 mt-1">
-            <span className="text-base font-semibold" style={{ color: 'var(--text-secondary)' }}>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5 sm:mt-1">
+            <span className="text-sm sm:text-base font-semibold" style={{ color: 'var(--text-secondary)' }}>
               {pattern.nameKo}
             </span>
-            <span className="text-xs" style={{ color: 'var(--text-muted)' }}>
-              · 별칭: {pattern.aliases.join(', ')}
+            <span className="text-[11px] sm:text-xs" style={{ color: 'var(--text-muted)' }}>
+              · {pattern.aliases.join(', ')}
             </span>
           </div>
         </div>
 
-        <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-primary)' }}>
+        <p className="text-xs sm:text-base leading-relaxed" style={{ color: 'var(--text-primary)' }}>
           {pattern.intent}
         </p>
 
-        <div className="flex flex-wrap items-center gap-2 pt-1">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 pt-0.5 sm:pt-1">
           {pattern.domains.map((d) => (
             <span
               key={d}
-              className="px-2.5 py-1 rounded-md text-xs font-mono"
+              className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-[11px] sm:text-xs font-mono"
               style={{ backgroundColor: 'var(--bg-surface-2)', color: 'var(--text-primary)' }}
             >
               {d}
             </span>
           ))}
-          <span className="mx-1 text-xs" style={{ color: 'var(--text-muted)' }}>
+          <span className="mx-0.5 sm:mx-1 text-xs" style={{ color: 'var(--text-muted)' }}>
             |
           </span>
           {pattern.phases.map((ph) => (
             <span
               key={ph}
-              className="px-2 py-0.5 rounded-md text-[11px] border"
+              className="px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] border"
               style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
             >
               {ph}
@@ -258,19 +264,19 @@ export function PatternDetail({
         style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
       >
         <div
-          className="px-5 py-3.5 border-b flex flex-wrap items-center justify-between gap-3"
+          className="px-3 sm:px-5 py-2.5 sm:py-3.5 border-b flex items-center justify-between gap-2"
           style={{ borderColor: 'var(--border-subtle)' }}
         >
-          <div className="flex items-center gap-2">
+          <div className="hidden sm:flex items-center gap-2 shrink-0">
             <span className="w-2 h-2 rounded-full bg-emerald-400" />
             <span className="text-xs font-mono font-semibold uppercase tracking-wider" style={{ color: 'var(--text-primary)' }}>
               Live Interactive Playground
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 w-full sm:w-auto">
             <div
-              className="inline-flex p-0.5 rounded-lg border"
+              className="inline-flex p-0.5 rounded-lg border shrink-0"
               style={{ backgroundColor: 'var(--bg-surface-2)', borderColor: 'var(--border-subtle)' }}
             >
               <button
@@ -279,13 +285,13 @@ export function PatternDetail({
                   setStageView('after');
                   setReplayKey((k) => k + 1);
                 }}
-                className="px-2.5 py-1 rounded-md text-xs font-medium cursor-pointer"
+                className="px-2.5 py-1 rounded-md text-xs font-medium cursor-pointer whitespace-nowrap"
                 style={{
                   backgroundColor: stageView === 'after' ? 'var(--accent)' : 'transparent',
                   color: stageView === 'after' ? '#090b10' : 'var(--text-secondary)',
                 }}
               >
-                After (적용)
+                After<span className="hidden sm:inline"> (적용)</span>
               </button>
               <button
                 type="button"
@@ -293,13 +299,13 @@ export function PatternDetail({
                   setStageView('before');
                   setReplayKey((k) => k + 1);
                 }}
-                className="px-2.5 py-1 rounded-md text-xs font-medium cursor-pointer"
+                className="px-2.5 py-1 rounded-md text-xs font-medium cursor-pointer whitespace-nowrap"
                 style={{
                   backgroundColor: stageView === 'before' ? 'var(--border-strong)' : 'transparent',
                   color: stageView === 'before' ? 'var(--text-primary)' : 'var(--text-secondary)',
                 }}
               >
-                Before (미적용)
+                Before<span className="hidden sm:inline"> (미적용)</span>
               </button>
               {!is3D && (
                 <button
@@ -308,13 +314,15 @@ export function PatternDetail({
                     setStageView('split');
                     setReplayKey((k) => k + 1);
                   }}
-                  className="px-2.5 py-1 rounded-md text-xs font-medium flex items-center gap-1 cursor-pointer"
+                  className="px-2.5 py-1 rounded-md text-xs font-medium flex items-center gap-1 cursor-pointer whitespace-nowrap"
                   style={{
                     backgroundColor: stageView === 'split' ? 'var(--accent-soft)' : 'transparent',
                     color: stageView === 'split' ? 'var(--accent)' : 'var(--text-secondary)',
                   }}
                 >
-                  <Columns2 className="w-3 h-3" /> 나란히
+                  <Columns2 className="w-3 h-3 shrink-0" />
+                  <span className="sm:hidden">비교</span>
+                  <span className="hidden sm:inline">나란히</span>
                 </button>
               )}
             </div>
@@ -323,14 +331,16 @@ export function PatternDetail({
               <button
                 type="button"
                 onClick={() => setReplayKey((k) => k + 1)}
-                className="px-3 py-1.5 rounded-lg border text-xs font-medium flex items-center gap-1.5 cursor-pointer"
+                className="px-2.5 sm:px-3 py-1.5 rounded-lg border text-xs font-medium flex items-center gap-1 sm:gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
                 style={{
                   backgroundColor: 'var(--bg-surface-2)',
                   borderColor: 'var(--border-subtle)',
                   color: 'var(--text-primary)',
                 }}
               >
-                <RotateCcw className="w-3.5 h-3.5" /> 다시 재생
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span className="sm:hidden">재생</span>
+                <span className="hidden sm:inline">다시 재생</span>
               </button>
             )}
 
@@ -338,14 +348,16 @@ export function PatternDetail({
               <button
                 type="button"
                 onClick={() => setReplayKey((k) => k + 1)}
-                className="px-3 py-1.5 rounded-lg border text-xs font-medium flex items-center gap-1.5 cursor-pointer"
+                className="px-2.5 sm:px-3 py-1.5 rounded-lg border text-xs font-medium flex items-center gap-1 sm:gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
                 style={{
                   backgroundColor: 'var(--bg-surface-2)',
                   borderColor: 'var(--border-subtle)',
                   color: 'var(--text-secondary)',
                 }}
               >
-                <RotateCcw className="w-3.5 h-3.5" /> 상태 초기화
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span className="sm:hidden">리셋</span>
+                <span className="hidden sm:inline">상태 초기화</span>
               </button>
             )}
 
@@ -363,26 +375,31 @@ export function PatternDetail({
                   }
                 }}
                 onKeyUp={() => setHoldingBefore(false)}
-                className="px-3 py-1.5 rounded-lg border text-xs font-medium flex items-center gap-1.5 cursor-pointer select-none"
+                className="px-2.5 sm:px-3 py-1.5 rounded-lg border text-xs font-medium flex items-center gap-1 sm:gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0"
                 style={{
                   backgroundColor: holdingBefore ? 'var(--accent-soft)' : 'var(--bg-surface-2)',
                   borderColor: holdingBefore ? 'var(--accent)' : 'var(--border-subtle)',
                   color: holdingBefore ? 'var(--accent)' : 'var(--text-primary)',
                 }}
               >
-                <Eye className="w-3.5 h-3.5" />
-                {holdingBefore ? 'Before 비교 중...' : '길게 눌러 Before 비교'}
+                <Eye className="w-3.5 h-3.5 shrink-0" />
+                <span className="sm:hidden">{holdingBefore ? 'Before 중' : '꾹 눌러 비교'}</span>
+                <span className="hidden sm:inline">
+                  {holdingBefore ? 'Before 비교 중...' : '길게 눌러 Before 비교'}
+                </span>
               </button>
             )}
           </div>
         </div>
 
         {/* Stage Area */}
-        <div className="p-4 sm:p-6">
+        <div className="p-3 sm:p-6">
           {stageView === 'split' && !is3D ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="rounded-xl demo-stage-grid border border-white/10 min-h-[250px] p-4 flex flex-col">
-                <div className="text-[11px] font-mono text-slate-400 mb-2">BEFORE · 미적용</div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-4">
+              <div className="rounded-xl demo-stage-grid border border-white/10 min-h-[132px] sm:min-h-[240px] p-2.5 sm:p-4 flex flex-col">
+                <div className="text-[10px] sm:text-[11px] font-mono text-slate-400 mb-1.5 sm:mb-2">
+                  BEFORE · 미적용
+                </div>
                 <div className="flex-1 flex items-center justify-center">
                   <DemoRenderer
                     patternId={pattern.id}
@@ -394,8 +411,10 @@ export function PatternDetail({
                   />
                 </div>
               </div>
-              <div className="rounded-xl demo-stage-grid border border-sky-400/30 min-h-[250px] p-4 flex flex-col">
-                <div className="text-[11px] font-mono text-sky-400 mb-2">AFTER · {pattern.nameEn}</div>
+              <div className="rounded-xl demo-stage-grid border border-sky-400/30 min-h-[132px] sm:min-h-[240px] p-2.5 sm:p-4 flex flex-col">
+                <div className="text-[10px] sm:text-[11px] font-mono text-sky-400 mb-1.5 sm:mb-2">
+                  AFTER · {pattern.nameEn}
+                </div>
                 <div className="flex-1 flex items-center justify-center">
                   <DemoRenderer
                     patternId={pattern.id}
@@ -409,7 +428,7 @@ export function PatternDetail({
               </div>
             </div>
           ) : (
-            <div className="rounded-xl demo-stage-grid border border-white/10 min-h-[260px] p-4 sm:p-6 flex items-center justify-center">
+            <div className="rounded-xl demo-stage-grid border border-white/10 min-h-[168px] sm:min-h-[260px] p-3 sm:p-6 flex items-center justify-center">
               <DemoRenderer
                 patternId={pattern.id}
                 category={pattern.category}
@@ -424,7 +443,7 @@ export function PatternDetail({
           {/* Parameter Sliders */}
           {pattern.params.length > 0 && (
             <div
-              className="mt-4 rounded-xl border p-4 space-y-3"
+              className="mt-3 sm:mt-4 rounded-xl border p-3 sm:p-4 space-y-2.5 sm:space-y-3"
               style={{ backgroundColor: 'var(--bg-surface-2)', borderColor: 'var(--border-subtle)' }}
             >
               <div className="flex items-center justify-between">
@@ -441,11 +460,11 @@ export function PatternDetail({
                   기본값 복원
                 </button>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 {pattern.params.map((def) => {
                   const val = params[def.key] ?? def.defaultValue;
                   return (
-                    <label key={def.key} className="block space-y-1.5">
+                    <label key={def.key} className="block space-y-1">
                       <div className="flex items-center justify-between text-xs">
                         <span style={{ color: 'var(--text-secondary)' }}>{def.label}</span>
                         <span className="font-mono font-semibold" style={{ color: 'var(--text-primary)' }}>
@@ -469,12 +488,12 @@ export function PatternDetail({
           )}
 
           {/* Before / After Comparison Notes */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 mt-3 sm:mt-4">
             <div
-              className="rounded-xl border p-3.5"
+              className="rounded-xl border p-3 sm:p-3.5"
               style={{ backgroundColor: 'var(--bg-canvas)', borderColor: 'var(--border-subtle)' }}
             >
-              <div className="text-[11px] font-mono uppercase mb-1" style={{ color: 'var(--text-muted)' }}>
+              <div className="text-[10px] sm:text-[11px] font-mono uppercase mb-0.5 sm:mb-1" style={{ color: 'var(--text-muted)' }}>
                 Before · 적용 전
               </div>
               <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
@@ -482,10 +501,10 @@ export function PatternDetail({
               </p>
             </div>
             <div
-              className="rounded-xl border p-3.5"
+              className="rounded-xl border p-3 sm:p-3.5"
               style={{ backgroundColor: 'var(--accent-soft)', borderColor: 'var(--border-subtle)' }}
             >
-              <div className="text-[11px] font-mono uppercase mb-1" style={{ color: 'var(--accent)' }}>
+              <div className="text-[10px] sm:text-[11px] font-mono uppercase mb-0.5 sm:mb-1" style={{ color: 'var(--accent)' }}>
                 After · 적용 후
               </div>
               <p className="text-xs leading-relaxed" style={{ color: 'var(--text-primary)' }}>

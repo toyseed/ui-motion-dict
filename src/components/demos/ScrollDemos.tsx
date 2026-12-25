@@ -52,7 +52,7 @@ function ScrollLinkedDemo({
   };
 
   return (
-    <div className="w-full max-w-md px-2 sm:px-4 flex flex-col items-center gap-4">
+    <div className="w-full max-w-md px-1 sm:px-4 flex flex-col items-center gap-2.5 sm:gap-4">
       <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
         <div
           className="h-full bg-amber-400 transition-transform duration-75 origin-left"
@@ -62,7 +62,7 @@ function ScrollLinkedDemo({
       <div
         ref={stageRef}
         onWheel={handleWheel}
-        className="w-full h-32 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center relative overflow-hidden cursor-ns-resize"
+        className="w-full h-24 sm:h-32 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center relative overflow-hidden cursor-ns-resize"
         title="마우스 휠로 직접 스크럽할 수 있습니다"
       >
         <div
@@ -114,10 +114,10 @@ function StickyPinningDemo({
   };
 
   return (
-    <div className="w-full max-w-md px-2 sm:px-4 flex flex-col gap-3">
+    <div className="w-full max-w-md px-1 sm:px-4 flex flex-col gap-2 sm:gap-3">
       <div
         onWheel={handleWheel}
-        className="grid grid-cols-2 gap-3 h-40 rounded-xl bg-white/[0.04] border border-white/10 p-3 overflow-hidden cursor-ns-resize"
+        className="grid grid-cols-2 gap-2.5 sm:gap-3 h-32 sm:h-40 rounded-xl bg-white/[0.04] border border-white/10 p-2.5 sm:p-3 overflow-hidden cursor-ns-resize"
       >
         <div className="flex flex-col justify-center gap-1.5">
           {chapters.map((c, idx) => (
@@ -183,10 +183,10 @@ function ParallaxDepthDemo({
   };
 
   return (
-    <div className="w-full max-w-md px-2 sm:px-4 flex flex-col items-center gap-3">
+    <div className="w-full max-w-md px-1 sm:px-4 flex flex-col items-center gap-2 sm:gap-3">
       <div
         onWheel={handleWheel}
-        className="w-full h-44 rounded-xl bg-slate-950 border border-white/10 relative overflow-hidden flex items-center justify-center cursor-ns-resize"
+        className="w-full h-32 sm:h-44 rounded-xl bg-slate-950 border border-white/10 relative overflow-hidden flex items-center justify-center cursor-ns-resize"
       >
         <div
           style={{ transform: `translate3d(0, ${bgY}px, 0)` }}
@@ -236,10 +236,10 @@ function SpeedRampingDemo({
   const holdEnd = endX * 0.56;
 
   return (
-    <div className="w-full max-w-md px-2 sm:px-4 flex flex-col items-center gap-4">
+    <div className="w-full max-w-md px-1 sm:px-4 flex flex-col items-center gap-2.5 sm:gap-4">
       <div
         ref={trackRef}
-        className="w-full h-20 rounded-xl bg-white/[0.04] border border-white/10 relative flex items-center px-4 overflow-hidden"
+        className="w-full h-14 sm:h-20 rounded-xl bg-white/[0.04] border border-white/10 relative flex items-center px-3 sm:px-4 overflow-hidden"
       >
         <div className="absolute left-1/2 -translate-x-1/2 w-24 inset-y-0 bg-amber-400/10 border-x border-amber-400/30 flex items-end justify-center pb-1">
           <span className="text-[9px] font-mono text-amber-300">HOLD ZONE</span>
@@ -283,7 +283,7 @@ function KineticTypographyDemo({
   const word = 'KINETIC';
 
   return (
-    <div className="flex flex-col items-center justify-center gap-4 px-4">
+    <div className="flex flex-col items-center justify-center gap-2 sm:gap-4 px-2 sm:px-4">
       {isAfter ? (
         <div className="flex items-center overflow-hidden py-2">
           {word.split('').map((ch, i) => (
@@ -346,10 +346,10 @@ function HorizontalScrollTrackDemo({
   };
 
   return (
-    <div className="w-full max-w-md px-2 sm:px-4 flex flex-col items-center gap-3">
+    <div className="w-full max-w-md px-1 sm:px-4 flex flex-col items-center gap-2 sm:gap-3">
       <div
         onWheel={handleWheel}
-        className="w-full h-36 rounded-xl bg-slate-950/90 border border-white/10 overflow-hidden relative flex items-center px-4 cursor-ns-resize"
+        className="w-full h-28 sm:h-36 rounded-xl bg-slate-950/90 border border-white/10 overflow-hidden relative flex items-center px-3 sm:px-4 cursor-ns-resize"
       >
         <div
           style={{
@@ -446,9 +446,9 @@ function VelocitySkewDemo({
   const items = ['Editorial 01', 'Editorial 02', 'Editorial 03', 'Editorial 04', 'Editorial 05', 'Editorial 06'];
 
   return (
-    <div className="w-full max-w-sm px-2 sm:px-4 flex flex-col items-center gap-3">
+    <div className="w-full max-w-sm px-1 sm:px-4 flex flex-col items-center gap-2 sm:gap-3">
       <div className="flex items-center justify-between w-full gap-2">
-        <span className="text-xs text-slate-400">목록 안을 빠르게 스크롤해 보세요</span>
+        <span className="text-[11px] sm:text-xs text-slate-400">목록 안을 빠르게 스크롤해 보세요</span>
         <button
           type="button"
           onClick={triggerBurstScroll}
@@ -460,7 +460,7 @@ function VelocitySkewDemo({
       <div
         ref={listRef}
         onScroll={handleScroll}
-        className="w-full h-40 rounded-xl bg-slate-950/80 border border-white/10 overflow-y-auto p-3 space-y-2.5"
+        className="w-full h-32 sm:h-40 rounded-xl bg-slate-950/80 border border-white/10 overflow-y-auto p-2.5 sm:p-3 space-y-2"
       >
         {items.map((label, idx) => (
           <motion.div

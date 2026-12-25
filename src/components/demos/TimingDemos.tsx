@@ -75,10 +75,10 @@ function EasingCurveDemo({
   const travel = Math.max(80, trackW - 64);
 
   return (
-    <div className="flex flex-col items-center justify-center gap-5 w-full max-w-md px-2 sm:px-4">
+    <div className="flex flex-col items-center justify-center gap-2.5 sm:gap-5 w-full max-w-md px-1 sm:px-4">
       <div
         ref={trackRef}
-        className="w-full relative h-14 rounded-xl bg-white/5 border border-white/10 flex items-center px-3 overflow-hidden"
+        className="w-full relative h-12 sm:h-14 rounded-xl bg-white/5 border border-white/10 flex items-center px-2.5 sm:px-3 overflow-hidden"
       >
         <div className="absolute inset-x-3 h-px bg-white/10" />
         <motion.div
@@ -119,15 +119,15 @@ function SpringPhysicsDemo({
   const travel = Math.max(80, trackW - 64);
 
   return (
-    <div className="flex flex-col items-center justify-center gap-4 w-full max-w-xs px-2 sm:px-4">
-      <p className="text-xs text-slate-400 text-center">
-        아래 트랙을 빠르게 연속 클릭해 <span className="text-slate-200">중단·전환 시 관성</span>을 비교하세요
+    <div className="flex flex-col items-center justify-center gap-2 sm:gap-4 w-full max-w-xs px-1 sm:px-4">
+      <p className="text-[11px] sm:text-xs text-slate-400 text-center">
+        트랙을 연속 클릭해 <span className="text-slate-200">중단·전환 시 관성</span>을 비교하세요
       </p>
       <div ref={trackRef} className="w-full">
         <button
           type="button"
           onClick={() => setToggled((v) => !v)}
-          className="w-full h-16 rounded-2xl bg-white/5 border border-white/15 p-2 flex items-center cursor-pointer text-left hover:border-sky-400/50"
+          className="w-full h-14 sm:h-16 rounded-2xl bg-white/5 border border-white/15 p-1.5 sm:p-2 flex items-center cursor-pointer text-left hover:border-sky-400/50"
         >
           <motion.div
             animate={{ x: toggled ? travel : 0 }}
@@ -168,12 +168,12 @@ function AnticipationDemo({
   const travel = Math.max(90, trackW - 128);
 
   return (
-    <div className="flex flex-col items-center justify-center gap-5 w-full max-w-md px-2 sm:px-4">
+    <div className="flex flex-col items-center justify-center gap-2.5 sm:gap-5 w-full max-w-md px-1 sm:px-4">
       <div
         ref={trackRef}
-        className="w-full h-20 rounded-xl bg-white/5 border border-white/10 flex items-center px-10 overflow-hidden relative"
+        className="w-full h-14 sm:h-20 rounded-xl bg-white/5 border border-white/10 flex items-center px-8 sm:px-10 overflow-hidden relative"
       >
-        <div className="w-px h-8 bg-white/15 absolute left-14" />
+        <div className="w-px h-6 sm:h-8 bg-white/15 absolute left-11 sm:left-14" />
         <motion.div
           key={`${replayKey}-${isAfter}-${pullback}-${duration}-${Math.round(travel)}`}
           initial={{ x: 0, scaleX: 1, scaleY: 1 }}
@@ -191,13 +191,13 @@ function AnticipationDemo({
               ? { duration, times: [0, 0.28, 1], ease: ['easeOut', 'easeIn'] }
               : { duration, ease: 'easeOut' }
           }
-          className={`w-12 h-12 rounded-xl flex items-center justify-center shadow-lg shrink-0 ${
+          className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center shadow-lg shrink-0 ${
             isAfter
               ? 'bg-sky-400 text-slate-950 shadow-sky-500/30'
               : 'bg-slate-500 text-white'
           }`}
         >
-          <Send className="w-5 h-5" />
+          <Send className="w-4 h-4 sm:w-5 sm:h-5" />
         </motion.div>
       </div>
       <span className="text-[11px] font-mono text-slate-400 text-center">
@@ -220,7 +220,7 @@ function OvershootDemo({
   const duration = (params.duration ?? 480) / 1000;
 
   return (
-    <div className="flex flex-col items-center justify-center gap-4">
+    <div className="flex flex-col items-center justify-center gap-2.5 sm:gap-4">
       <motion.div
         key={`${replayKey}-${isAfter}-${overshoot}-${duration}`}
         initial={{ scale: 0.2, opacity: 0 }}
@@ -230,13 +230,13 @@ function OvershootDemo({
             ? { duration, ease: [0.34, overshoot, 0.64, 1] }
             : { duration, ease: 'easeOut' }
         }
-        className={`w-20 h-20 rounded-2xl flex items-center justify-center shadow-xl ${
+        className={`w-14 h-14 sm:w-20 sm:h-20 rounded-2xl flex items-center justify-center shadow-xl ${
           isAfter
             ? 'bg-emerald-400 text-slate-950 shadow-emerald-500/30'
             : 'bg-slate-500 text-white'
         }`}
       >
-        <Check className="w-9 h-9 stroke-[2.8]" />
+        <Check className="w-7 h-7 sm:w-9 sm:h-9 stroke-[2.8]" />
       </motion.div>
       <span className="text-[11px] font-mono text-slate-400 text-center">
         {isAfter ? `cubic-bezier(0.34, ${overshoot.toFixed(2)}, 0.64, 1)` : 'ease-out (오버슈트 없음)'}
@@ -259,8 +259,8 @@ function StaggerDemo({
   const items = ['Timing', 'Depth', 'Rhythm', 'Focus', 'Curve', 'Motion'];
 
   return (
-    <div className="flex flex-col items-center justify-center gap-4 w-full max-w-md px-2 sm:px-4">
-      <div className="grid grid-cols-3 gap-2.5 w-full">
+    <div className="flex flex-col items-center justify-center gap-2 sm:gap-4 w-full max-w-md px-1 sm:px-4">
+      <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5 w-full">
         {items.map((label, i) => (
           <motion.div
             key={`${replayKey}-${isAfter}-${delaySec}-${distance}-${label}`}
@@ -271,7 +271,7 @@ function StaggerDemo({
               duration: isAfter ? 0.42 : 0.15,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className="h-14 rounded-xl bg-white/[0.06] border border-white/10 flex flex-col items-center justify-center gap-0.5"
+            className="h-11 sm:h-14 rounded-xl bg-white/[0.06] border border-white/10 flex flex-col items-center justify-center gap-0.5"
           >
             <span className="text-[10px] font-mono text-sky-400/80">0{i + 1}</span>
             <span className="text-xs font-medium text-slate-200">{label}</span>
@@ -388,9 +388,9 @@ function InertiaDecayDemo({
   };
 
   return (
-    <div className="flex flex-col items-center justify-center gap-3.5 w-full max-w-md px-2 sm:px-4">
+    <div className="flex flex-col items-center justify-center gap-2 sm:gap-3.5 w-full max-w-md px-1 sm:px-4">
       <div className="flex items-center justify-between w-full gap-2">
-        <span className="text-xs text-slate-400">퍽(Puck)을 좌우로 휙 던져 보세요</span>
+        <span className="text-[11px] sm:text-xs text-slate-400">퍽(Puck)을 좌우로 휙 던져 보세요</span>
         <button
           type="button"
           onClick={triggerFlick}
@@ -401,7 +401,7 @@ function InertiaDecayDemo({
       </div>
       <div
         ref={trackRef}
-        className="w-full h-16 rounded-2xl bg-white/5 border border-white/15 p-2 flex items-center relative overflow-hidden touch-none select-none"
+        className="w-full h-13 sm:h-16 rounded-2xl bg-white/5 border border-white/15 p-1.5 sm:p-2 flex items-center relative overflow-hidden touch-none select-none"
       >
         <div
           onPointerDown={onPointerDown}
@@ -470,9 +470,9 @@ function RubberBandingDemo({
   };
 
   return (
-    <div className="flex flex-col items-center justify-center gap-3 w-full max-w-xs px-2 sm:px-4">
+    <div className="flex flex-col items-center justify-center gap-2 sm:gap-3 w-full max-w-xs px-1 sm:px-4">
       <div className="flex items-center justify-between w-full gap-2">
-        <span className="text-xs text-slate-400">카드를 아래로 당겨 보세요</span>
+        <span className="text-[11px] sm:text-xs text-slate-400">카드를 아래로 당겨 보세요</span>
         <button
           type="button"
           onClick={simulatePull}
@@ -481,7 +481,7 @@ function RubberBandingDemo({
           당김 테스트
         </button>
       </div>
-      <div className="w-full h-36 rounded-2xl bg-slate-950/80 border border-white/10 relative overflow-hidden p-2.5">
+      <div className="w-full h-28 sm:h-36 rounded-2xl bg-slate-950/80 border border-white/10 relative overflow-hidden p-2 sm:p-2.5">
         <div className="absolute inset-x-0 top-2 flex items-center justify-center gap-1 text-[10px] font-mono text-sky-400/80">
           <ArrowDown className="w-3 h-3" />
           {isAfter ? `RESISTANCE +${Math.round(pull)}px` : 'HARD BOUNDARY (0px)'}

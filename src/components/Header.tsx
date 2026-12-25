@@ -9,6 +9,7 @@ interface HeaderProps {
   learnedCount: number;
   totalCount: number;
   onGoHome: () => void;
+  isDetailView?: boolean;
 }
 
 export function Header({
@@ -17,6 +18,7 @@ export function Header({
   learnedCount,
   totalCount,
   onGoHome,
+  isDetailView = false,
 }: HeaderProps) {
   const { resolved, toggle } = useColorScheme();
 
@@ -34,15 +36,15 @@ export function Header({
         borderColor: 'var(--border-subtle)',
       }}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+      <div className="max-w-6xl mx-auto px-3.5 sm:px-6">
         {/* Top Row: Brand + Desktop Nav + Controls */}
-        <div className="h-14 md:h-16 flex items-center justify-between gap-3">
+        <div className="h-12 md:h-16 flex items-center justify-between gap-2 sm:gap-3">
           <button
             type="button"
             onClick={onGoHome}
-            className="flex items-center gap-2.5 text-left cursor-pointer shrink-0 min-w-0"
+            className="flex items-center gap-2 sm:gap-2.5 text-left cursor-pointer shrink-0 min-w-0"
           >
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-400 via-violet-500 to-fuchsia-500 flex items-center justify-center text-white font-mono text-xs font-bold shadow-sm shrink-0">
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-br from-sky-400 via-violet-500 to-fuchsia-500 flex items-center justify-center text-white font-mono text-[11px] sm:text-xs font-bold shadow-sm shrink-0">
               MD
             </div>
             <div className="leading-tight truncate">
@@ -115,32 +117,34 @@ export function Header({
           </div>
         </div>
 
-        {/* Mobile Navigation Row */}
-        <nav
-          aria-label="모바일 주요 메뉴"
-          className="md:hidden grid grid-cols-3 gap-1 p-1 mb-2.5 rounded-xl border"
-          style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
-        >
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const active = activeTab === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => onSelectTab(item.id)}
-                className="px-2 py-1.5 rounded-lg text-xs font-medium flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer min-w-0"
-                style={{
-                  backgroundColor: active ? 'var(--accent-soft)' : 'transparent',
-                  color: active ? 'var(--accent)' : 'var(--text-secondary)',
-                }}
-              >
-                <Icon className="w-3.5 h-3.5 shrink-0" />
-                <span className="truncate">{item.label}</span>
-              </button>
-            );
-          })}
-        </nav>
+        {/* Mobile Navigation Row (hidden in detail view to maximize playground space) */}
+        {!isDetailView && (
+          <nav
+            aria-label="모바일 주요 메뉴"
+            className="md:hidden grid grid-cols-3 gap-1 p-1 mb-2 rounded-xl border"
+            style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
+          >
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const active = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onSelectTab(item.id)}
+                  className="px-2 py-1.5 rounded-lg text-xs font-medium flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer min-w-0"
+                  style={{
+                    backgroundColor: active ? 'var(--accent-soft)' : 'transparent',
+                    color: active ? 'var(--accent)' : 'var(--text-secondary)',
+                  }}
+                >
+                  <Icon className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">{item.label}</span>
+                </button>
+              );
+            })}
+          </nav>
+        )}
       </div>
     </header>
   );

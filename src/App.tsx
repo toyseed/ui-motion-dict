@@ -93,9 +93,10 @@ export function App() {
         learnedCount={learnedIds.length}
         totalCount={PATTERNS.length}
         onGoHome={() => handleSelectTab('catalog')}
+        isDetailView={Boolean(activePattern)}
       />
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-3.5 sm:px-6 py-4 sm:py-8">
         {activePattern ? (
           <PatternDetail
             pattern={activePattern}

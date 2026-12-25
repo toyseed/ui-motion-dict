@@ -38,8 +38,8 @@ function SquishPressDemo({
   const pressScale = params.pressScale ?? 0.94;
 
   return (
-    <div className="flex flex-col items-center justify-center gap-4">
-      <p className="text-xs text-slate-400">버튼을 길게 눌렀다 떼며 손맛을 느껴보세요</p>
+    <div className="flex flex-col items-center justify-center gap-2.5 sm:gap-4">
+      <p className="text-[11px] sm:text-xs text-slate-400">버튼을 길게 눌렀다 떼며 손맛을 느껴보세요</p>
       {isAfter ? (
         <motion.button
           type="button"
@@ -47,7 +47,7 @@ function SquishPressDemo({
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: pressScale }}
           transition={{ type: 'spring', stiffness: 520, damping: 22 }}
-          className="px-7 py-3.5 rounded-2xl bg-emerald-400 text-slate-950 font-semibold text-sm shadow-lg shadow-emerald-500/25 flex items-center gap-2 cursor-pointer"
+          className="px-6 sm:px-7 py-2.5 sm:py-3.5 rounded-2xl bg-emerald-400 text-slate-950 font-semibold text-xs sm:text-sm shadow-lg shadow-emerald-500/25 flex items-center gap-2 cursor-pointer"
         >
           <Sparkles className="w-4 h-4" />
           Apply Tactile ({count})
@@ -57,7 +57,7 @@ function SquishPressDemo({
           type="button"
           onClick={() => setCount((c) => c + 1)}
           style={{ transform: 'none' }}
-          className="px-7 py-3.5 rounded-2xl bg-slate-600 hover:bg-slate-500 text-white font-semibold text-sm flex items-center gap-2 cursor-pointer"
+          className="px-6 sm:px-7 py-2.5 sm:py-3.5 rounded-2xl bg-slate-600 hover:bg-slate-500 text-white font-semibold text-xs sm:text-sm flex items-center gap-2 cursor-pointer"
         >
           <Sparkles className="w-4 h-4" />
           Flat Button ({count})
@@ -99,13 +99,13 @@ function MagneticPullDemo({
   };
 
   return (
-    <div className="flex flex-col items-center justify-center gap-3">
-      <p className="text-xs text-slate-400">마우스를 점선 영역 안팎으로 움직여 보세요</p>
+    <div className="flex flex-col items-center justify-center gap-2 sm:gap-3">
+      <p className="text-[11px] sm:text-xs text-slate-400">포인터를 점선 영역 안팎으로 움직여 보세요</p>
       <div
         ref={ref}
         onPointerMove={handleMove}
         onPointerLeave={handleLeave}
-        className="w-60 sm:w-64 h-36 rounded-2xl border border-dashed border-white/15 flex items-center justify-center"
+        className="w-56 sm:w-64 h-24 sm:h-36 rounded-2xl border border-dashed border-white/15 flex items-center justify-center"
       >
         <motion.button
           type="button"
@@ -140,22 +140,22 @@ function FollowThroughDemo({
   const targetX = right ? maxTravel : 0;
 
   return (
-    <div className="flex flex-col items-center justify-center gap-4 w-full max-w-md px-2 sm:px-4">
+    <div className="flex flex-col items-center justify-center gap-2.5 sm:gap-4 w-full max-w-md px-1 sm:px-4">
       <button
         type="button"
         onClick={() => setRight((v) => !v)}
-        className="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-xs text-slate-200 cursor-pointer"
+        className="px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-xs text-slate-200 cursor-pointer"
       >
         위치 전환 (Toggle)
       </button>
       <div
         ref={trackRef}
-        className="w-full h-24 rounded-xl bg-white/[0.04] border border-white/10 p-3 flex items-center overflow-hidden"
+        className="w-full h-18 sm:h-24 rounded-xl bg-white/[0.04] border border-white/10 p-2 sm:p-3 flex items-center overflow-hidden"
       >
         <motion.div
           animate={{ x: targetX }}
           transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-          className="w-40 h-16 rounded-xl bg-slate-800 border border-white/15 p-2.5 flex items-center gap-3 shadow-lg shrink-0"
+          className="w-36 sm:w-40 h-13 sm:h-16 rounded-xl bg-slate-800 border border-white/15 p-2 sm:p-2.5 flex items-center gap-2.5 sm:gap-3 shadow-lg shrink-0"
         >
           <motion.div
             animate={{ x: isAfter ? (right ? 4 : -4) : 0, rotate: isAfter ? (right ? 12 : -12) : 0 }}
@@ -204,9 +204,9 @@ function FocusDimmingDemo({
   ];
 
   return (
-    <div className="flex flex-col items-center justify-center gap-4 w-full max-w-md px-2 sm:px-4">
-      <p className="text-xs text-slate-400">카드 위에 마우스를 올리거나 클릭해 보세요</p>
-      <div className="grid grid-cols-3 gap-3 w-full">
+    <div className="flex flex-col items-center justify-center gap-2.5 sm:gap-4 w-full max-w-md px-1 sm:px-4">
+      <p className="text-[11px] sm:text-xs text-slate-400">카드 위에 마우스를 올리거나 탭해 보세요</p>
+      <div className="grid grid-cols-3 gap-2 sm:gap-3 w-full">
         {items.map((item, i) => {
           const Icon = item.icon;
           const isDimmed = isAfter && hovered !== null && hovered !== i;
@@ -224,7 +224,7 @@ function FocusDimmingDemo({
                 filter: isDimmed ? 'saturate(0.4)' : 'none',
                 transform: isAfter && isFocused ? 'translateY(-3px)' : 'none',
               }}
-              className={`h-24 rounded-xl border p-3 flex flex-col items-center justify-center gap-2 transition-all duration-200 cursor-pointer ${
+              className={`h-18 sm:h-24 rounded-xl border p-2 sm:p-3 flex flex-col items-center justify-center gap-1.5 sm:gap-2 transition-all duration-200 cursor-pointer ${
                 isFocused
                   ? 'bg-emerald-400/15 border-emerald-400/60 text-white'
                   : 'bg-white/[0.05] border-white/10 text-slate-200'
@@ -339,8 +339,8 @@ function MorphingStateButtonDemo({
         : 'bg-white text-slate-950 shadow-white/10';
 
   return (
-    <div className="flex flex-col items-center justify-center gap-4 px-2">
-      <p className="text-xs text-slate-400 text-center">
+    <div className="flex flex-col items-center justify-center gap-2.5 sm:gap-4 px-2">
+      <p className="text-[11px] sm:text-xs text-slate-400 text-center">
         버튼을 눌러 <span className="text-slate-200">Idle → Saving → Saved</span> 변형을 비교하세요
       </p>
       {isAfter ? (
