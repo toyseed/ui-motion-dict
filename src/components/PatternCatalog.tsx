@@ -71,31 +71,28 @@ export function PatternCatalog({
   }, [search, selectedCategory, selectedDomain]);
 
   return (
-    <div className="space-y-8">
-      {/* Hero Banner */}
-      <section
-        className="rounded-2xl border p-6 sm:p-8 relative overflow-hidden"
-        style={{
-          backgroundColor: 'var(--bg-surface)',
-          borderColor: 'var(--border-subtle)',
-        }}
-      >
-        <div className="max-w-3xl space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono" style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}>
-            <Sparkles className="w-3.5 h-3.5" />
-            WEB UI · APP MOTION · THREE.JS SPATIAL ENCYCLOPEDIA
+    <div className="space-y-6 sm:space-y-8">
+      {/* Editorial Hero (flat on canvas — no redundant outer box) */}
+      <section className="space-y-4 pb-5 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
+        <div className="max-w-3xl space-y-2.5">
+          <div
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono"
+            style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
+          >
+            <Sparkles className="w-3 h-3 shrink-0" />
+            <span>WEB UI · APP · THREE.JS ENCYCLOPEDIA</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight" style={{ color: 'var(--text-primary)' }}>
             결과물을 보고 <span style={{ color: 'var(--accent)' }}>정확한 기법 이름</span>으로 말할 수 있게
           </h1>
           <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-            소프트웨어의 디자인 패턴처럼, 웹·앱 애니메이션과 3D 공간 연출(Three.js)의 핵심 기법 {PATTERNS.length}가지를
+            웹·앱 애니메이션과 3D 공간 연출(Three.js)의 핵심 기법 {PATTERNS.length}가지를
             <strong> Before/After 인터랙티브 데모</strong>와 <strong>실무 리뷰 표현</strong>으로 정리한 학습 사전입니다.
           </p>
         </div>
 
         {/* Search + Reverse Lookup CTA */}
-        <div className="mt-6 flex flex-col sm:flex-row gap-3">
+        <div className="flex flex-col sm:flex-row gap-2.5 sm:gap-3 pt-1">
           <div className="relative flex-1">
             <Search
               className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -106,10 +103,10 @@ export function PatternCatalog({
               type="search"
               value={search}
               onChange={(e) => onSearchChange(e.target.value)}
-              placeholder="기법명, 증상, 키워드 검색 (예: Stagger, 뚝 끊김, Three.js, Rim Light...)"
+              placeholder="기법명, 증상, 키워드 검색 (예: Stagger, 뚝 끊김, Rim Light)"
               className="w-full h-11 pl-10 pr-10 rounded-xl border text-sm"
               style={{
-                backgroundColor: 'var(--bg-canvas)',
+                backgroundColor: 'var(--bg-surface)',
                 borderColor: 'var(--border-subtle)',
                 color: 'var(--text-primary)',
               }}
@@ -137,9 +134,9 @@ export function PatternCatalog({
           <button
             type="button"
             onClick={onJumpToSymptoms}
-            className="h-11 px-4 rounded-xl border text-sm font-medium shrink-0 cursor-pointer"
+            className="h-11 px-4 rounded-xl border text-xs sm:text-sm font-medium shrink-0 cursor-pointer whitespace-nowrap"
             style={{
-              backgroundColor: 'var(--bg-surface-2)',
+              backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--border-subtle)',
               color: 'var(--text-primary)',
             }}
@@ -151,11 +148,11 @@ export function PatternCatalog({
 
       {/* Filters */}
       <section className="space-y-3">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={() => onSelectCategory('all')}
-            className="px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer"
+            className="px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer whitespace-nowrap"
             style={{
               backgroundColor: selectedCategory === 'all' ? 'var(--accent-soft)' : 'var(--bg-surface)',
               borderColor: selectedCategory === 'all' ? 'var(--accent)' : 'var(--border-subtle)',
@@ -172,14 +169,14 @@ export function PatternCatalog({
                 key={cat.id}
                 type="button"
                 onClick={() => onSelectCategory(cat.id)}
-                className="px-3 py-1.5 rounded-lg text-xs font-medium border flex items-center gap-1.5 cursor-pointer"
+                className="px-3 py-1.5 rounded-lg text-xs font-medium border flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                 style={{
                   backgroundColor: active ? 'var(--accent-soft)' : 'var(--bg-surface)',
                   borderColor: active ? cat.accentColor : 'var(--border-subtle)',
                   color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
                 }}
               >
-                <span className="w-2 h-2 rounded-full" style={{ backgroundColor: cat.accentColor }} />
+                <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: cat.accentColor }} />
                 <span>{cat.nameKo}</span>
                 <span className="font-mono text-[10px] opacity-70">{count}</span>
               </button>
@@ -189,7 +186,7 @@ export function PatternCatalog({
 
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-xs mr-1" style={{ color: 'var(--text-muted)' }}>
+            <span className="text-xs mr-1 whitespace-nowrap" style={{ color: 'var(--text-muted)' }}>
               도메인:
             </span>
             {DOMAINS.map((d) => {
@@ -199,7 +196,7 @@ export function PatternCatalog({
                   key={d}
                   type="button"
                   onClick={() => onSelectDomain(d)}
-                  className="px-2.5 py-1 rounded-md text-[11px] font-mono border cursor-pointer"
+                  className="px-2.5 py-1 rounded-md text-[11px] font-mono border cursor-pointer whitespace-nowrap"
                   style={{
                     backgroundColor: active ? 'var(--bg-surface-2)' : 'transparent',
                     borderColor: active ? 'var(--border-strong)' : 'var(--border-subtle)',
@@ -211,7 +208,7 @@ export function PatternCatalog({
               );
             })}
           </div>
-          <div className="text-xs font-mono" style={{ color: 'var(--text-muted)' }}>
+          <div className="text-xs font-mono whitespace-nowrap" style={{ color: 'var(--text-muted)' }}>
             {filtered.length}개 패턴 표시 중
           </div>
         </div>
@@ -261,7 +258,7 @@ function PatternCard({
     <button
       type="button"
       onClick={onClick}
-      className="group text-left rounded-2xl border p-5 flex flex-col justify-between gap-4 cursor-pointer hover:shadow-lg transition-all"
+      className="group text-left rounded-2xl border p-4 sm:p-5 flex flex-col justify-between gap-3.5 cursor-pointer hover:shadow-lg transition-all"
       style={{
         backgroundColor: 'var(--bg-surface)',
         borderColor: 'var(--border-subtle)',

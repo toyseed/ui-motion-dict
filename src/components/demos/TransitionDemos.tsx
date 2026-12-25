@@ -44,9 +44,9 @@ function SharedElementDemo({
 
   return (
     <LayoutGroup id={scopeId}>
-      <div className="w-full max-w-sm px-1 sm:px-4 flex flex-col items-center gap-2 sm:gap-3">
+      <div className="w-full max-w-sm px-1 sm:px-2 flex flex-col items-center gap-2 sm:gap-3">
         <p className="text-[11px] sm:text-xs text-slate-400">카드를 클릭해 상세 전환을 비교하세요</p>
-        <div className="relative w-full h-32 sm:h-44 rounded-xl bg-white/[0.03] border border-white/10 p-2.5 sm:p-3 flex items-center justify-center">
+        <div className="relative w-full h-28 sm:h-36 flex items-center justify-center">
           {selected === null ? (
             <div className="grid grid-cols-2 gap-2.5 sm:gap-3 w-full">
               {cards.map((c) => (
